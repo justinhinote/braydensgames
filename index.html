@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brayden's Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100vh;background:#08080f;font-family:'Outfit',sans-serif;color:#e8e8f4;overflow-x:hidden}
+
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--dur) ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.15}100%{opacity:.7}}
+
+.container{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:60px 24px 80px}
+
+h1{font-family:'Bangers',cursive;font-size:clamp(56px,10vw,96px);text-align:center;color:#ffd84d;
+  text-shadow:0 0 40px rgba(255,184,0,0.35),0 4px 0 rgba(0,0,0,0.4);letter-spacing:3px;margin-bottom:8px}
+
+.subtitle{text-align:center;color:#8888c0;font-size:15px;font-weight:400;margin-bottom:50px}
+
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+
+.card{background:#12121f;border:1px solid rgba(255,255,255,0.06);border-radius:16px;
+  overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .3s;cursor:pointer;text-decoration:none;color:inherit;display:block}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.5);border-color:rgba(255,216,77,0.3)}
+
+.card-img{width:100%;height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+
+.card-img-slide{background:linear-gradient(135deg,#1a1a2e 0%,#0d0d1a 100%)}
+.card-img-slide .preview{display:grid;grid-template-columns:repeat(3,52px);gap:4px}
+.card-img-slide .preview div{width:52px;height:52px;background:#1a1a2e;border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-family:'Bangers',cursive;font-size:22px;color:#e8e8f4}
+.card-img-slide .preview div.correct{background:#0d2518;border-color:#3dffa0;color:#3dffa0}
+.card-img-slide .preview div.empty{background:rgba(255,255,255,0.02);border-color:rgba(255,255,255,0.04)}
+
+.card-img-td{background:linear-gradient(135deg,#1a2e1a 0%,#0d1a0d 100%)}
+.card-img-td .preview-td{position:relative;width:260px;height:160px}
+.card-img-td .path{position:absolute;top:20px;left:20px;width:220px;height:120px;
+  border:4px solid #8B7355;border-radius:8px;background:transparent}
+.card-img-td .tower{position:absolute;width:24px;height:24px;border-radius:4px}
+.card-img-td .tower.t1{background:#888;top:30px;left:70px}
+.card-img-td .tower.t2{background:#4a6e2f;top:80px;left:140px}
+.card-img-td .tower.t3{background:#c44;top:50px;left:200px}
+.card-img-td .enemy{position:absolute;width:16px;height:16px;border-radius:50%;animation:march 3s linear infinite}
+.card-img-td .enemy.e1{background:#3dffa0;top:22px;left:40px;animation-delay:0s}
+.card-img-td .enemy.e2{background:#4db8ff;top:22px;left:80px;animation-delay:.4s}
+.card-img-td .enemy.e3{background:#ff4466;top:22px;left:120px;animation-delay:.8s}
+@keyframes march{0%{opacity:.4;transform:translateX(0)}50%{opacity:1;transform:translateX(30px)}100%{opacity:.4;transform:translateX(0)}}
+
+.card-body{padding:24px}
+.card-title{font-family:'Bangers',cursive;font-size:32px;color:#ffd84d;margin-bottom:6px}
+.card-desc{color:#8888c0;font-size:14px;line-height:1.5;margin-bottom:16px}
+.card-tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;
+  background:rgba(255,216,77,0.1);color:#ffd84d;border:1px solid rgba(255,216,77,0.2)}
+
+.footer{text-align:center;margin-top:60px;color:#50509a;font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <h1>BRAYDEN'S GAMES</h1>
+  <p class="subtitle">Pick a game and play</p>
+
+  <div class="games">
+    <a href="slide.html" class="card">
+      <div class="card-img card-img-slide">
+        <div class="preview">
+          <div class="correct">1</div><div class="correct">2</div><div class="correct">3</div>
+          <div>5</div><div class="correct">4</div><div>7</div>
+          <div>8</div><div>6</div><div class="empty"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">SLIDE</div>
+        <p class="card-desc">Sliding number puzzle. Race to solve it with the fewest moves. Three difficulty levels, combos, and leaderboards.</p>
+        <span class="card-tag">PUZZLE</span>
+      </div>
+    </a>
+
+    <a href="last-stand.html" class="card">
+      <div class="card-img card-img-td">
+        <div class="preview-td">
+          <div class="path"></div>
+          <div class="tower t1"></div>
+          <div class="tower t2"></div>
+          <div class="tower t3"></div>
+          <div class="enemy e1"></div>
+          <div class="enemy e2"></div>
+          <div class="enemy e3"></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">LAST STAND</div>
+        <p class="card-desc">Tower defense with 12 guns, 16 enemy types, and 30 brutal waves. Build defenses, upgrade towers, and survive the onslaught.</p>
+        <span class="card-tag">TOWER DEFENSE</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="footer">Brayden's Games</div>
+</div>
+
+<script>
+// Generate twinkling stars
+const starsEl=document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  const size=0.5+Math.random()*2;
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.setProperty('--dur',(1.5+Math.random()*3)+'s');
+  s.style.animationDelay=Math.random()*3+'s';
+  starsEl.appendChild(s);
+}
+</script>
+</body>
+</html>
